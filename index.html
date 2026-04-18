@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Bercerita ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        /* --- SISTEM TEMA GRADASI 3-TONE --- */
+        :root {
+            /* Tema 1: Earthy Warm (Krem - Beige - Coklat) */
+            --bg-body: linear-gradient(135deg, #FFF9F5 0%, #F5EBE0 50%, #E3D5CA 100%);
+            --bg-card: #FFFFFF;
+            --text-main: #433422; 
+            --text-sub: #8D7B68;
+            --primary-grad: linear-gradient(45deg, #D4A373, #BB9457, #997B66);
+            --border-color: rgba(188, 170, 151, 0.3);
+            --input-bg: #FFFEFD;
+        }
+
+        [data-theme="pink"] {
+            /* Tema 2: Sweet Berry (Soft Pink - Rose - Deep Pink) */
+            --bg-body: linear-gradient(135deg, #FFF0F3 0%, #FFCCD5 50%, #FFB3C1 100%);
+            --text-main: #5C4B51;
+            --text-sub: #9E8890;
+            --primary-grad: linear-gradient(45deg, #F2A4B3, #FF8FAB, #FB6F92);
+            --border-color: rgba(242, 164, 179, 0.4);
+        }
+
+        [data-theme="sage"] {
+            /* Tema 3: Nature Leaf (Mint - Sage - Olive) */
+            --bg-body: linear-gradient(135deg, #F0F4EF 0%, #D7E0D7 50%, #B7C9B7 100%);
+            --text-main: #3D443D;
+            --text-sub: #758275;
+            --primary-grad: linear-gradient(45deg, #A3B19B, #8B9A80, #6B705C);
+            --border-color: rgba(163, 177, 155, 0.4);
+        }
+
+        [data-theme="ocean"] {
+            /* Tema 4: Deep Sea (Sky - Teal - Blue) */
+            --bg-body: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 50%, #80CBC4 100%);
+            --text-main: #2E4045;
+            --text-sub: #607D8B;
+            --primary-grad: linear-gradient(45deg, #48CAE4, #00B4D8, #0077B6);
+            --border-color: rgba(72, 202, 228, 0.4);
+        }
+
+        [data-theme="lavender"] {
+            /* Tema 5: Lavender Dream (Lilac - Purple) */
+            --bg-body: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 50%, #D1C4E9 100%);
+            --text-main: #4A148C;
+            --text-sub: #7B1FA2;
+            --primary-grad: linear-gradient(45deg, #BA68C8, #9C27B0, #7B1FA2);
+            --border-color: rgba(186, 104, 200, 0.4);
+        }
+
+        [data-theme="sunset"] {
+            /* Tema 6: Warm Sunset (Peach - Coral) */
+            --bg-body: linear-gradient(135deg, #FFF0E5 0%, #FFDAB9 50%, #FFCBA4 100%);
+            --text-main: #5C2C16;
+            --text-sub: #8B4513;
+            --primary-grad: linear-gradient(45deg, #FFB347, #FF7F50, #FF6347);
+            --border-color: rgba(255, 127, 80, 0.4);
+        }
+
+        [data-theme="dark"] {
+            /* Tema 7: Dark Mode (Night Blue - Charcoal) */
+            --bg-body: linear-gradient(135deg, #121212 0%, #1E1E24 50%, #2B2B36 100%);
+            --bg-card: #1E1E28;
+            --text-main: #EAEAEA;
+            --text-sub: #A0A0A5;
+            --primary-grad: linear-gradient(45deg, #A8C0FF, #7B9acc, #3F2B96);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --input-bg: #252530;
+        }
+
+        /* Penyesuaian khusus saat Dark Mode aktif */
+        [data-theme="dark"] .navbar { background: rgba(30, 30, 40, 0.85); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        [data-theme="dark"] .theme-selector { background: #252530; border-color: #333; }
+        [data-theme="dark"] .stats-badge { background: #252530; border-color: #333; }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.4s ease; }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: var(--bg-body); 
+            background-attachment: fixed;
+            color: var(--text-main); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 120px 20px 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* --- NAVBAR & LOGO --- */
+        .navbar { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 85px; 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(20px);
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 8%; z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+        }
+        
+        .brand-container {
+            display: flex; flex-direction: column; justify-content: center; align-items: flex-start; /* Diubah agar teks sejajar di kiri */
+        }
+
+        .nav-brand { 
+            font-size: 26px; font-weight: 800; 
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 6px;
+            line-height: 1.3; /* Dilonggarkan agar huruf 'g' tidak terpotong */
+            letter-spacing: -0.5px;
+            padding-bottom: 2px; /* Ruang tambahan ke bawah untuk huruf berekor */
+        }
+
+        /* ELEMEN TAMBAHAN DI DEKAT JUDUL */
+        .nav-subtitle {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-top: 0px;
+            margin-left: 2px; /* Sejajar lurus dengan huruf R */
+        }
+
+        .theme-selector { 
+            display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+            background: #fff; padding: 8px 15px; border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #F0F0F0;
+        }
+        .color-btn { 
+            width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; 
+            cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative; /* Ditambahkan agar keterangan tidak bergeser */
+        }
+
+        /* --- EFEK KETERANGAN WARNA (TOOLTIP) --- */
+        .color-btn::after {
+            content: attr(data-color);
+            position: absolute;
+            top: 34px;
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background: var(--text-main);
+            color: var(--bg-card);
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .color-btn::before { /* Segitiga penunjuk kecil */
+            content: '';
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent var(--text-main) transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .color-btn:hover::after, .color-btn:hover::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- SEARCH BOX DI ATAS --- */
+        .search-wrapper { width: 100%; max-width: 600px; margin-bottom: 25px; }
+        #searchInput { 
+            width: 100%; padding: 18px 25px; border: none; border-radius: 20px;
+            background: var(--bg-card); font-family: inherit; font-size: 15px; color: var(--text-main);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); outline: none;
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- FORM CONTAINER --- */
+        .container { 
+            background: var(--bg-card); width: 100%; max-width: 600px; 
+            border-radius: 35px; padding: 45px; 
+            box-shadow: 0 30px 60px -12px rgba(141, 123, 104, 0.15); 
+            margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .form-section { margin-bottom: 30px; }
+        label { display: block; margin-bottom: 12px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-sub);}
+        
+        /* Tambahkan input[type="text"].form-input agar desainnya sama dengan form lainnya */
+        input[type="date"], textarea, input[type="text"].form-input { 
+            width: 100%; padding: 20px; border: 2px solid var(--border-color); 
+            border-radius: 22px; font-family: inherit; 
+            background: var(--input-bg); color: var(--text-main); outline: none; font-size: 16px;
+        }
+
+        /* --- MOOD GRID (ALWAYS COLOR) --- */
+        .mood-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+        .mood-box { background: var(--input-bg); padding: 20px 15px; border-radius: 25px; border: 1px solid var(--border-color); text-align: center;}
+        .mood-btn { 
+            background: none; border: none; font-size: 30px; cursor: pointer; 
+            opacity: 0.4; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin: 2px;
+        }
+        .mood-btn:hover, .mood-btn.active { opacity: 1; transform: scale(1.3) rotate(5deg); }
+
+        .simpan-btn { 
+            width: 100%; padding: 22px; background: var(--primary-grad); 
+            color: white; border: none; border-radius: 25px; 
+            font-size: 17px; font-weight: 700; cursor: pointer; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .simpan-btn:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+
+        /* --- CARDS HISTORY --- */
+        .history-card { 
+            background: var(--bg-card); border-radius: 30px; padding: 40px; 
+            margin-bottom: 25px; border: 1px solid var(--border-color); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            position: relative; overflow: hidden;
+        }
+        .history-card::after {
+            content: ''; position: absolute; left: 0; top: 25%; width: 5px; height: 50%;
+            background: var(--primary-grad); border-radius: 0 10px 10px 0;
+        }
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 700; color: var(--text-sub); font-size: 13px; }
+
+        .stats-badge { background: rgba(255,255,255,0.7); padding: 10px 25px; border-radius: 50px; font-weight: 700; margin-bottom: 25px; border: 1px solid var(--border-color); color: var(--text-main); font-size: 14px;}
+
+        /* --- SPLASH & MODALS BARU (Slide dari Kiri ke Kanan) --- */
+        @keyframes slideRight { 
+            0% { opacity: 0; transform: translateX(-40px); } 
+            100% { opacity: 1; transform: translateX(0); } 
+        }
+
+        /* --- TAMBAHAN ANIMASI BERGERAK UNTUK SPLASH --- */
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes floatUp { 0% { transform: translateY(30px) scale(0.8) rotate(-10deg); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-60px) scale(1.2) rotate(10deg); opacity: 0; } }
+        @keyframes floatBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        #splash { position: fixed; inset: 0; background: var(--bg-body); background-size: 200% 200%; animation: gradientMove 4s ease infinite; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.6s ease; overflow: hidden; }
+        
+        .float-emoji { position: absolute; font-size: 28px; opacity: 0; pointer-events: none; animation: floatUp 3s infinite ease-in-out; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05)); }
+
+        .splash-content { display: flex; flex-direction: column; align-items: center; text-align: center; animation: slideRight 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; position: relative; z-index: 2; }
+        
+        .custom-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: var(--bg-card); padding: 30px; border-radius: 25px; text-align: center; max-width: 320px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid var(--border-color); transform: scale(0.9); animation: modalPop 0.3s forwards ease-out; }
+        @keyframes modalPop { to { transform: scale(1); } }
+        
+        #toastAlert { visibility: hidden; opacity: 0; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #D27A7A; color: white; padding: 12px 25px; border-radius: 50px; font-weight: 700; font-size: 14px; z-index: 10000; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 10px 20px rgba(210, 122, 122, 0.3); }
+        #toastAlert.show { visibility: visible; opacity: 1; bottom: 50px; }
+    </style>
+</head>
+<body>
+
+    <!-- SPLASH SCREEN MINIMALIS -->
+    <div id="splash">
+        <!-- Elemen dekorasi bergerak -->
+        <div class="float-emoji" style="top: 20%; left: 20%; animation-delay: 0s;">✨</div>
+        <div class="float-emoji" style="top: 65%; left: 85%; animation-delay: 0.5s;">🤍</div>
+        <div class="float-emoji" style="top: 75%; left: 15%; animation-delay: 1.2s;">☁️</div>
+        <div class="float-emoji" style="top: 25%; left: 75%; animation-delay: 1.8s;">🌸</div>
+
+        <div class="splash-content">
+            <h1 style="font-size: 46px; background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; line-height: 1.2; letter-spacing: -1px; padding-bottom: 5px;">Ruang Bercerita <span style="-webkit-text-fill-color: initial; display: inline-block; animation: floatBounce 2s infinite ease-in-out;">✨</span></h1>
+            
+            <!-- Fitur 3: Quote Acak -->
+            <p id="splashQuote" style="margin-top: 20px; font-weight: 600; opacity: 0.8; font-size: 13px; color: var(--text-main); font-style: italic; letter-spacing: 1px;"></p>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="brand-container">
+            <div class="nav-brand">Ruang Bercerita <span style="-webkit-text-fill-color: initial;">✨</span></div>
+            <div class="nav-subtitle">Jurnal Pribadi</div>
+        </div>
+        <div class="theme-selector">
+            <!-- Menambahkan atribut data-color untuk keterangan -->
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #FFF9F5, #F5EBE0, #D4A373);" onclick="changeTheme('default')" data-color="Krem Hangat"></button>
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #FFF0F3, #FFCCD5, #F2A4B3);" onclick="changeTheme('pink')" data-color="Pink Manis"></button>
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #F0F4EF, #D7E0D7, #A3B19B);" onclick="changeTheme('sage')" data-color="Hijau Daun"></button>
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #E0F2F1, #B2DFDB, #48CAE4);" onclick="changeTheme('ocean')" data-color="Biru Laut"></button>
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #F3E5F5, #E1BEE7, #BA68C8);" onclick="changeTheme('lavender')" data-color="Ungu Lavender"></button>
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #FFF0E5, #FFDAB9, #FFB347);" onclick="changeTheme('sunset')" data-color="Senja Hangat"></button>
+            <button class="color-btn" style="background: linear-gradient(to bottom right, #2B2B36, #1E1E24, #121212); border-color: #555;" onclick="changeTheme('dark')" data-color="Mode Gelap"></button>
+        </div>
+    </nav>
+
+    <!-- BAGIAN NAMA KAMU (DIPINDAH KE POJOK KIRI ATAS) -->
+    <div style="width: 100%; max-width: 600px; margin-bottom: 20px; text-align: left;">
+        <label style="display: block; font-size: 11px; font-weight: 700; color: var(--text-sub); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; opacity: 0.8;">Selamat Datang,</label>
+        <input type="text" id="userName" placeholder="Tulis namamu di sini..." oninput="saveName()" style="background: transparent; border: none; border-bottom: 2px dashed var(--border-color); font-size: 24px; font-weight: 800; color: var(--text-main); outline: none; padding: 5px 0; font-family: inherit; width: 100%; max-width: 300px; transition: 0.3s;">
+    </div>
+
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="🔍 Temukan cerita lama..." oninput="cariJurnal()">
+    </div>
+
+    <div class="container">
+        <input type="hidden" id="editId">
+        
+        <div class="form-section">
+            <label>Tanggal</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <!-- Bagian Nama Kamu di dalam kotak dihapus, karena sudah pindah ke atas -->
+
+        <div class="form-section">
+            <label>Bagaimana perasaan mu hari ini?</label>
+            <div class="mood-grid">
+                <div class="mood-box">
+                    <span style="font-size: 11px; display: block; margin-bottom: 12px; font-weight: 700; opacity: 0.6; letter-spacing: 1.5px;">BAHAGIA / SENANG</span>
+                    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;">
+                        <button class="mood-btn" onclick="selectMood('🤩', this)" title="Sangat Bahagia">🤩</button>
+                        <button class="mood-btn" onclick="selectMood('🥰', this)" title="Penuh Cinta">🥰</button>
+                        <button class="mood-btn" onclick="selectMood('🥳', this)" title="Bersemangat">🥳</button>
+                        <button class="mood-btn" onclick="selectMood('😆', this)" title="Tertawa Lepas">😆</button>
+                        <button class="mood-btn" onclick="selectMood('😊', this)" title="Senang">😊</button>
+                    </div>
+                </div>
+                <div class="mood-box">
+                    <span style="font-size: 11px; display: block; margin-bottom: 12px; font-weight: 700; opacity: 0.6; letter-spacing: 1.5px;">BIASA SAJA / TENANG</span>
+                    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;">
+                        <button class="mood-btn" onclick="selectMood('😌', this)" title="Damai">😌</button>
+                        <button class="mood-btn" onclick="selectMood('😐', this)" title="Datar">😐</button>
+                        <button class="mood-btn" onclick="selectMood('😶', this)" title="Tanpa Kata">😶</button>
+                        <button class="mood-btn" onclick="selectMood('🙃', this)" title="Bingung">🙃</button>
+                        <button class="mood-btn" onclick="selectMood('🤷', this)" title="Terserah">🤷</button>
+                    </div>
+                </div>
+                <div class="mood-box">
+                    <span style="font-size: 11px; display: block; margin-bottom: 12px; font-weight: 700; opacity: 0.6; letter-spacing: 1.5px;">SEDIH / KECEWA</span>
+                    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;">
+                        <button class="mood-btn" onclick="selectMood('😔', this)" title="Murung">😔</button>
+                        <button class="mood-btn" onclick="selectMood('😢', this)" title="Sedih">😢</button>
+                        <button class="mood-btn" onclick="selectMood('😭', this)" title="Menangis">😭</button>
+                        <button class="mood-btn" onclick="selectMood('😞', this)" title="Kecewa">😞</button>
+                        <button class="mood-btn" onclick="selectMood('💔', this)" title="Patah Hati">💔</button>
+                    </div>
+                </div>
+                <div class="mood-box">
+                    <span style="font-size: 11px; display: block; margin-bottom: 12px; font-weight: 700; opacity: 0.6; letter-spacing: 1.5px;">CAPEK / MARAH</span>
+                    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;">
+                        <button class="mood-btn" onclick="selectMood('😤', this)" title="Kesal">😤</button>
+                        <button class="mood-btn" onclick="selectMood('😡', this)" title="Marah">😡</button>
+                        <button class="mood-btn" onclick="selectMood('😫', this)" title="Stres">😫</button>
+                        <button class="mood-btn" onclick="selectMood('🥱', this)" title="Ngantuk">🥱</button>
+                        <button class="mood-btn" onclick="selectMood('🫠', this)" title="Lelah Fisik/Mental">🫠</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <label>Cerita Kamu <span id="ceritaPrompt" style="display:block; font-size:12px; text-transform:none; letter-spacing:0; font-weight:600; color:var(--text-sub); margin-top:6px; font-style:italic;">Tuliskan apapun yang kamu rasakan hari ini...</span></label>
+            <textarea id="cerita" rows="7"></textarea>
+        </div>
+
+        <button class="simpan-btn" onclick="handleSimpan()" id="btnSimpan">Simpan ke Memori ✨</button>
+    </div>
+
+    <div class="stats-badge" id="stats-text" style="margin-bottom: 8px;"></div>
+    
+    <!-- Fitur 2: Statistik Mood Bulanan -->
+    <div id="monthly-stats" style="font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 30px; letter-spacing: 1px; text-transform: uppercase;"></div>
+    
+    <div id="history-container" style="width: 100%; max-width: 600px;"></div>
+
+    <!-- KALIMAT FOOTER DI BAGIAN PALING BAWAH -->
+    <div style="margin-top: 50px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-sub); opacity: 0.7; padding-bottom: 20px; max-width: 80%; margin-left: auto; margin-right: auto; line-height: 1.6;">
+        Setiap perasaanmu berharga.<br>Biarkan halaman ini menyimpan semua rahasia dan senyummu ✨
+    </div>
+
+    <!-- Fitur 4: Tombol Ke Atas -->
+    <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="position: fixed; bottom: 30px; right: 30px; background: var(--primary-grad); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 20px; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: none; align-items: center; justify-content: center; z-index: 9999; transition: all 0.3s ease; opacity: 0; transform: translateY(20px);">⬆️</button>
+
+    <!-- CUSTOM MODAL HAPUS -->
+    <div class="custom-modal" id="deleteModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 10px; color: var(--text-main); font-size: 20px;">Hapus Cerita?</h3>
+            <p style="font-size: 14px; opacity: 0.7; margin-bottom: 25px; color: var(--text-sub);">Cerita ini akan dihapus permanen dan tidak bisa dikembalikan.</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="closeDeleteModal()" style="padding: 12px 20px; border-radius: 15px; border: 2px solid var(--border-color); background: transparent; cursor: pointer; font-weight: 700; color: var(--text-sub); width: 100%;">Batal</button>
+                <button onclick="confirmDelete()" style="padding: 12px 20px; border-radius: 15px; border: none; background: #D27A7A; color: white; cursor: pointer; font-weight: 700; width: 100%; box-shadow: 0 5px 15px rgba(210,122,122,0.3);">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST ALERT -->
+    <div id="toastAlert">Pesan</div>
+
+    <script>
+        let selectedMood = '';
+        let entries = JSON.parse(localStorage.getItem('myCurhatData')) || [];
+
+        // Fitur 3: Kumpulan Quotes Acak
+        const splashQuotes = [
+            "Tarik napas dalam-dalam...",
+            "Hari ini kamu sudah melakukan yang terbaik ✨",
+            "Setiap perasaan berhak didengarkan 🤍",
+            "Ruang amanmu, kenanganmu, ceritamu.",
+            "Tidak apa-apa jika hari ini berat, besok kita coba lagi ya."
+        ];
+
+        window.addEventListener('load', () => {
+            // Pasang quote acak
+            document.getElementById('splashQuote').innerText = splashQuotes[Math.floor(Math.random() * splashQuotes.length)];
+
+            setTimeout(() => { document.getElementById('splash').style.opacity = '0'; setTimeout(() => document.getElementById('splash').style.display = 'none', 600); }, 2200);
+            
+            const savedName = localStorage.getItem('journalUserName');
+            if(savedName) document.getElementById('userName').value = savedName;
+            
+            renderEntries();
+            setupCeritaProtection(); // BARU: Fungsi perlindungan anti-hapus emoji
+        });
+
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        function saveName() {
+            const nama = document.getElementById('userName').value;
+            localStorage.setItem('journalUserName', nama);
+            const tampilNama = nama || 'Kamu';
+            document.getElementById('stats-text').innerHTML = `✨ ${tampilNama} memiliki ${entries.length} cerita`;
+        }
+
+        function changeTheme(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('journalTheme', t); }
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('journalTheme') || 'default');
+
+        // Fitur 5: Placeholder Teks Berganti
+        const moodPlaceholders = {
+            '🤩': "Ceritakan hal hebat apa yang terjadi hari ini!", '🥰': "Siapa atau apa yang membuatmu merasa penuh cinta?", '🥳': "Wah, ada perayaan apa nih?", '😆': "Momen lucu apa yang bikin kamu tertawa?", '😊': "Hal sederhana apa yang bikin tersenyum?",
+            '😌': "Syukurlah... Apa yang membuat pikiranmu tenang?", '😐': "Hari yang biasa saja ya? Ceritakan saja.", '😶': "Sedang kehabisan kata-kata? Tuliskan pelan-pelan...", '🙃': "Ada hal yang membingungkanmu?", '🤷': "Lagi ngerasa terserah aja ya? Tumpahkan aja.",
+            '😔': "Hei, ada apa? Ceritakan pelan-pelan ya...", '😢': "Tidak apa-apa bersedih. Menangislah lewat tulisan...", '😭': "Keluarkan semuanya. Jangan ditahan sendiri 🤍", '😞': "Apa yang membuat ekspetasimu patah hari ini?", '💔': "Pasti berat banget. Tuliskan semuanya di sini...",
+            '😤': "Wah, lagi kesal sama apa nih?", '😡': "Keluarkan semua amarahmu di sini!", '😫': "Lagi banyak pikiran? Kurangi bebannya dengan menulis.", '🥱': "Ngantuk banget ya? Tulis singkat aja sebelum istirahat.", '🫠': "Pasti lelah sekali hari ini... Istirahat ya setelah ini."
+        };
+
+        function selectMood(m, btn) { 
+            const ceritaBox = document.getElementById('cerita');
+            let currentText = ceritaBox.value;
+
+            // Bersihkan emoji lama jika user mengganti ekspresi
+            if (selectedMood) {
+                const oldPrefix = selectedMood + '\n';
+                if (currentText.startsWith(oldPrefix)) {
+                    currentText = currentText.substring(oldPrefix.length);
+                } else if (currentText.startsWith(selectedMood)) {
+                    currentText = currentText.substring(selectedMood.length);
+                }
+            }
+
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            selectedMood = m; 
+            
+            // Ganti Teks Prompt (Fitur 5 Diperbaiki)
+            document.getElementById('ceritaPrompt').innerText = moodPlaceholders[m] || "Tuliskan apapun yang kamu rasakan hari ini...";
+
+            // Tambahkan emoji baru dan pindahkan ke baris bawah (\n)
+            const newPrefix = selectedMood + '\n';
+            ceritaBox.value = newPrefix + currentText.trimStart();
+
+            // Fokuskan kursor tepat di bawah emoji siap untuk mengetik
+            ceritaBox.focus();
+            ceritaBox.setSelectionRange(newPrefix.length, newPrefix.length);
+        }
+
+        // FUNGSI BARU: Melindungi emoji di kotak cerita
+        function setupCeritaProtection() {
+            const ceritaBox = document.getElementById('cerita');
+            
+            // Mencegah tombol hapus di area emoji
+            ceritaBox.addEventListener('keydown', function(e) {
+                if (!selectedMood) return;
+                const prefixLen = (selectedMood + '\n').length;
+
+                if (e.key === 'Backspace' && this.selectionStart <= prefixLen && this.selectionEnd === this.selectionStart) {
+                    e.preventDefault(); // Kunci tombol hapus!
+                }
+            });
+
+            // Mengembalikan emoji jika terhapus paksa (misal diblok semua lalu dihapus)
+            ceritaBox.addEventListener('input', function(e) {
+                if (!selectedMood) return;
+                const prefix = selectedMood + '\n';
+                if (!this.value.startsWith(prefix)) {
+                    let val = this.value;
+                    if (val.startsWith(selectedMood)) val = val.substring(selectedMood.length);
+                    this.value = prefix + val.replace(/^\n/, ''); // Kembalikan ke format semula
+                    this.setSelectionRange(prefix.length, prefix.length); // Tahan kursor di bawah
+                }
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastAlert');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function handleSimpan() {
+            const id = document.getElementById('editId').value;
+            const tgl = document.getElementById('tanggal').value;
+            let crt = document.getElementById('cerita').value;
+            
+            // Sebelum disimpan, potong emoji dari dalam teks agar tidak dobel di riwayat
+            if (selectedMood) {
+                const prefix = selectedMood + '\n';
+                if (crt.startsWith(prefix)) crt = crt.substring(prefix.length).trim();
+                else if (crt.startsWith(selectedMood)) crt = crt.substring(selectedMood.length).trim();
+            }
+
+            if (!tgl || !selectedMood || !crt.trim()) return showToast("Lengkapi ceritamu dulu ya ✨");
+            
+            if (id) { 
+                const i = entries.findIndex(e => e.id == id); 
+                entries[i] = { id, tanggal: tgl, mood: selectedMood, cerita: crt }; 
+            } else { 
+                entries.unshift({ id: Date.now(), tanggal: tgl, mood: selectedMood, cerita: crt }); 
+            }
+            localStorage.setItem('myCurhatData', JSON.stringify(entries));
+            
+            document.getElementById('editId').value = '';
+            document.getElementById('cerita').value = '';
+            document.getElementById('ceritaPrompt').innerText = "Tuliskan apapun yang kamu rasakan hari ini..."; // Kembalikan prompt ke default
+            document.getElementById('tanggal').valueAsDate = new Date();
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+            selectedMood = '';
+            document.getElementById('btnSimpan').innerText = "Simpan ke Memori ✨";
+            
+            renderEntries();
+            showToast("Cerita berhasil disimpan ✨");
+        }
+
+        function renderEntries(data = entries) {
+            const container = document.getElementById('history-container');
+            container.innerHTML = '';
+            
+            const nama = document.getElementById('userName').value || 'Kamu';
+            document.getElementById('stats-text').innerHTML = `✨ ${nama} memiliki ${data.length} cerita`;
+            
+            // Fitur 2: Statistik Bulanan
+            const now = new Date();
+            const currMonth = now.getMonth();
+            const currYear = now.getFullYear();
+            const monthEntries = entries.filter(e => {
+                const d = new Date(e.tanggal);
+                return d.getMonth() === currMonth && d.getFullYear() === currYear;
+            });
+
+            if(monthEntries.length > 0) {
+                let counts = {};
+                monthEntries.forEach(e => counts[e.mood] = (counts[e.mood] || 0) + 1);
+                let topMoods = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+                document.getElementById('monthly-stats').innerHTML = `Bulan ini didominasi perasaan: ` + topMoods.map(m => `${m[0]} (${m[1]}x)`).join(' &nbsp; ');
+            } else {
+                document.getElementById('monthly-stats').innerHTML = `Belum ada cerita bulan ini.`;
+            }
+
+            const moodLabels = {
+                '🤩': 'Sangat Bahagia', '🥰': 'Penuh Cinta', '🥳': 'Bersemangat', '😆': 'Tertawa Lepas', '😊': 'Senang',
+                '😌': 'Damai', '😐': 'Datar', '😶': 'Tanpa Kata', '🙃': 'Bingung', '🤷': 'Terserah',
+                '😔': 'Murung', '😢': 'Sedih', '😭': 'Menangis', '😞': 'Kecewa', '💔': 'Patah Hati',
+                '😤': 'Kesal', '😡': 'Marah', '😫': 'Stres', '🥱': 'Ngantuk', '🫠': 'Lelah'
+            };
+
+            data.forEach(e => {
+                const d = new Date(e.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                const label = moodLabels[e.mood] || 'Perasaan';
+
+                container.innerHTML += `
+                    <div class="history-card">
+                        <div class="history-header" style="align-items: flex-start;">
+                            <span style="margin-top: 10px;">${d}</span>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                                <span style="font-size: 38px; line-height: 1;">${e.mood}</span>
+                                <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.7; color: var(--text-main); text-align: center;">${label}</span>
+                            </div>
+                        </div>
+                        <p style="white-space: pre-wrap; line-height: 1.8; font-size: 16px; color: var(--text-main); margin-top: 5px;">${e.cerita}</p>
+                        <div style="margin-top: 25px; display: flex; gap: 20px;">
+                            <button onclick="editEntry(${e.id})" style="border:none; background:none; cursor:pointer; color:var(--text-sub); font-weight:700; font-size: 12px; letter-spacing:1px;">EDIT</button>
+                            <button onclick="deleteEntry(${e.id})" style="border:none; background:none; cursor:pointer; color:#D27A7A; font-weight:700; font-size: 12px; letter-spacing:1px;">HAPUS</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function editEntry(id) {
+            const e = entries.find(i => i.id == id);
+            document.getElementById('editId').value = e.id;
+            document.getElementById('tanggal').value = e.tanggal;
+            
+            selectedMood = e.mood;
+            document.querySelectorAll('.mood-btn').forEach(b => {
+                b.classList.remove('active');
+                if (b.innerText === e.mood) b.classList.add('active');
+            });
+            
+            // Masukkan kembali emoji ke kotak teks saat diedit
+            document.getElementById('cerita').value = e.mood + '\n' + e.cerita;
+            
+            document.getElementById('btnSimpan').innerText = "Simpan Perubahan ✨";
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        let entryToDelete = null;
+        function deleteEntry(id) { 
+            entryToDelete = id;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            entryToDelete = null;
+        }
+        function confirmDelete() {
+            if(entryToDelete) {
+                entries = entries.filter(e => e.id != entryToDelete);
+                localStorage.setItem('myCurhatData', JSON.stringify(entries));
+                renderEntries();
+                closeDeleteModal();
+                showToast("Cerita berhasil dihapus ✨");
+            }
+        }
+
+        function cariJurnal() { const q = document.getElementById('searchInput').value.toLowerCase(); renderEntries(entries.filter(e => e.cerita.toLowerCase().includes(q))); }
+
+        // Fitur 4: Logika Tombol Ke Atas
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 300) {
+                btn.style.display = 'flex';
+                setTimeout(() => { btn.style.opacity = '1'; btn.style.transform = 'translateY(0)'; }, 10);
+            } else {
+                btn.style.opacity = '0'; btn.style.transform = 'translateY(20px)';
+                setTimeout(() => { if(window.scrollY <= 300) btn.style.display = 'none'; }, 300);
+            }
+        });
+    </script>
+</body>
+</html>
